@@ -26,10 +26,15 @@ RUN mkdir -p /app/artifacts \
     && python -c "import hashlib,urllib.request; p='/app/artifacts/best_model.onnx'; urllib.request.urlretrieve('https://drive.google.com/uc?export=download&id=1sspa7N29JOkXcEMpzGhPy10Wj9GGMWmP', p); d=hashlib.md5(open(p,'rb').read()).hexdigest(); assert d=='0a032a9a2b40b6a062981946bc5b7dc9', d" \
     && chown -R appuser:appuser /app/artifacts
 
+# Страница Gradio. Своей модели в скрипте нет.
+COPY --chown=appuser:appuser scripts/ui.py ./scripts/ui.py
+
 ENV PATH="/app/.venv/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    MODEL_ARTIFACT_PATH=/app/artifacts/best_model.onnx
+    MODEL_ARTIFACT_PATH=/app/artifacts/best_model.onnx \
+    API_URL=http://127.0.0.1:8000 \
+    GRADIO_ANALYTICS_ENABLED=False
 
 USER appuser
 EXPOSE 8000

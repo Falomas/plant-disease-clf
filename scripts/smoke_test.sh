@@ -19,6 +19,7 @@ printf '%s\n' "$health"
 printf '%s\n' "$health" | grep -q '"model_loaded":true'
 
 curl -fsS "$BASE/docs" > /dev/null
+curl -fsS "$BASE/" | grep -q "gradio"
 
 predict=$(curl -fsS -F "file=@${IMAGE};type=image/jpeg" "$BASE/predict")
 printf '%s\n' "$predict"
