@@ -18,6 +18,7 @@ from plant_disease.preprocess import build_transform
 
 
 class HealthResponse(BaseModel):
+    # Тело GET /health. model_version здесь — id прогона, не путь к файлу.
     status: str
     model_loaded: bool
     model_version: str
@@ -49,6 +50,7 @@ def load_checkpoint(path: Path):
 
 
 def _softmax(logits):
+    # Логиты ONNX в вероятности. Сумма по восьми классам равна 1.
     shifted = logits - logits.max()
     exp = torch.exp(torch.as_tensor(shifted, dtype=torch.float32))
     return exp / exp.sum()

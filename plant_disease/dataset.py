@@ -25,6 +25,7 @@ class LeafDataset(Dataset):
         if not path.is_file():
             raise FileNotFoundError(f"нет снимка: {path}")
         image = Image.open(path).convert("RGB")
+        # Метка — индекс имени в CLASS_FOLDERS, не строка класса.
         label = self.class_to_idx[record["class_name"]]
         return self.transform(image), label
 

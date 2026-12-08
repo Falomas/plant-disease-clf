@@ -16,6 +16,7 @@ def main():
     versions = {}
     for name in ("v1_baseline", "v2_augmented"):
         path = OUT_DIR / f"preprocess_{name}.json"
+        # Канонический JSON и есть версия: sha256 считается от этих же байт.
         path.write_bytes(canonical_bytes(SPECS[name]))
         versions[name] = {
             "path": f"splits/{path.name}",

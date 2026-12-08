@@ -65,6 +65,7 @@ def build_demo():
 
 
 def main():
+    # Отдельный процесс. В контейнере страница монтируется в API, launch не вызывается.
     build_demo().launch()
 
 

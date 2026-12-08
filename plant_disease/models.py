@@ -28,6 +28,7 @@ def build_model(architecture, num_classes, unfreeze_last_blocks, pretrained=True
 
 
 def _freeze_features(model, unfreeze_last_blocks):
+    # Сначала заморожен весь backbone. Потом открываются только последние блоки.
     for param in model.features.parameters():
         param.requires_grad = False
     if unfreeze_last_blocks:
@@ -40,4 +41,5 @@ def _freeze_features(model, unfreeze_last_blocks):
 
 
 def trainable_count(model):
+    # Столько параметров попадёт в Adam. Замороженные в сумму не входят.
     return sum(param.numel() for param in model.parameters() if param.requires_grad)

@@ -37,6 +37,7 @@ class DataSection(BaseModel):
 
 
 class ModelSection(BaseModel):
+    # Общие поля. Архитектуру конкретного опыта задаёт experiments/specs.json.
     architecture: str = Field(min_length=1)
     num_classes: int = Field(gt=0)
     image_size: int = Field(gt=0)
@@ -51,6 +52,7 @@ class TrainSection(BaseModel):
 
 
 class AugmentSection(BaseModel):
+    # Имена версий из preprocess.SPECS, не сами шаги преобразования.
     train_version: str = Field(min_length=1)
     eval_version: str = Field(min_length=1)
 
@@ -131,6 +133,7 @@ def _with_yaml(model, yaml_path: Path, env_file: str | None):
 
 
 def _known_version(name: str) -> None:
+    # Неизвестное имя останавливает загрузку до обучения и до старта сервиса.
     if name not in SPECS:
         raise ConfigError(
             f"Неизвестная версия препроцессинга: {name}. "

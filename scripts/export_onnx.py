@@ -81,6 +81,7 @@ def check_graph(model_path):
 
 
 def mean_ms(action):
+    # Прогрев в среднее не входит. Дальше REQUESTS одиночных вызовов.
     for _ in range(WARMUP):
         action()
     started = time.perf_counter()
@@ -103,6 +104,7 @@ def main():
     export_model(model, sample, destination)
     graph = check_graph(destination)
 
+    # Один и тот же пример: логиты PyTorch и ONNX не должны разъехаться больше ATOL.
     with torch.inference_mode():
         torch_logits = model(sample).numpy()
     session = ort.InferenceSession(str(destination), providers=["CPUExecutionProvider"])

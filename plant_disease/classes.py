@@ -5,6 +5,7 @@ SOURCE_VARIANT = "raw/color"
 # Зафиксированный снимок репозитория. Клон без этого коммита может уехать вперёд.
 SOURCE_COMMIT = "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a"
 
+# Порядок имён — это индексы класса в модели и в ответе API.
 CLASS_FOLDERS = [
     "Apple___Apple_scab",
     "Apple___Black_rot",

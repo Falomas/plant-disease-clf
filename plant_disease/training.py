@@ -26,6 +26,7 @@ LATENCY_IMAGES = 100
 
 
 def git_sha():
+    # SHA попадает в параметры прогона MLflow, чтобы опыт можно было повторить.
     return subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
     ).strip()
@@ -42,6 +43,7 @@ def write_json(path, payload):
 
 
 def load_spec(name):
+    # Отличия трёх опытов: архитектура, сколько блоков разморожено, early stopping.
     specs = read_json(ROOT / "experiments" / "specs.json")
     if name not in specs:
         raise SystemExit(f"неизвестный опыт: {name}")
@@ -49,6 +51,7 @@ def load_spec(name):
 
 
 def make_loader(records, image_root, transform, batch_size, shuffle, seed):
+    # shuffle только у train. Seed генератора делает порядок повторяемым.
     dataset = LeafDataset(records, image_root, transform)
     generator = torch.Generator()
     generator.manual_seed(seed)
@@ -116,6 +119,7 @@ def train_one_epoch(model, loader, optimizer, loss_fn, device, seed):
 
 
 def upsert_summary(entry):
+    # Повторный запуск опыта заменяет его строку, остальные строки summary не трогает.
     if SUMMARY.is_file():
         payload = read_json(SUMMARY)
     else:

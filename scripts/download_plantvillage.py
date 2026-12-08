@@ -41,6 +41,7 @@ def main():
     if CLONE_DIR.exists():
         remove_tree(CLONE_DIR)
 
+    # Разреженный клон: только raw/color и восемь папок, один зафиксированный коммит.
     run(
         [
             "git",
@@ -84,6 +85,7 @@ def main():
     if commit != SOURCE_COMMIT:
         sys.exit(f"ожидался коммит {SOURCE_COMMIT}, получен {commit}")
 
+    # В data/filtered копируются только изображения. Временный клон потом удаляется.
     copied = 0
     for name in CLASS_FOLDERS:
         src = CLONE_DIR / SOURCE_VARIANT / name

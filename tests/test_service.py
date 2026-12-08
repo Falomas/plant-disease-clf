@@ -41,6 +41,7 @@ def client(monkeypatch_module):
 
 @pytest.fixture(scope="module")
 def monkeypatch_module():
+    # На весь модуль: приложение с моделью создаётся один раз.
     from _pytest.monkeypatch import MonkeyPatch
 
     patch = MonkeyPatch()
@@ -57,6 +58,7 @@ def test_health_is_ok(client):
 
 
 def test_root_is_upload_page_and_docs_stay(client):
+    # Корень — HTML Gradio. /docs остаётся документацией FastAPI.
     page = client.get("/")
     assert page.status_code == 200
     assert "text/html" in page.headers["content-type"]
@@ -99,6 +101,7 @@ def test_predict_response_schema(client):
 
 
 def test_preprocess_without_model():
+    # v1_baseline детерминирован: два прохода по одной картинке совпадают.
     transform = build_transform("v1_baseline")
     image = Image.new("RGB", (32, 40), (12, 80, 30))
     first = transform(image)

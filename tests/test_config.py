@@ -15,6 +15,7 @@ MODEL_PATH_ERROR = (
 
 
 def test_train_and_inference_load_without_code_changes(monkeypatch):
+    # env_file=None, чтобы локальный .env не подменил значения теста.
     monkeypatch.setenv("DATA_DIR", "data")
     monkeypatch.setenv("MODEL_ARTIFACT_PATH", "artifacts/model.onnx")
     train = load_train_config(env_file=None)

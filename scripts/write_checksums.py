@@ -17,6 +17,7 @@ OUTPUT = ROOT / "splits" / "checksums.json"
 
 def main():
     manifest_sha = hashlib.sha256(MANIFEST.read_bytes()).hexdigest()
+    # md5 каталога берётся из указателя DVC. Сами снимки здесь не читаются.
     pointer = yaml.safe_load(DVC_FILE.read_text(encoding="utf-8"))
     out = pointer["outs"][0]
     payload = {
