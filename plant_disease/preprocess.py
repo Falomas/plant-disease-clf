@@ -44,11 +44,13 @@ SPECS = {
 
 
 def canonical_bytes(spec):
+    # Один и тот же текст при повторном запуске: от этих байт считается sha256.
     text = json.dumps(spec, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     return text.encode("utf-8")
 
 
 def spec_sha256(name):
+    # Идентификатор версии. Его записывают в splits/preprocess_versions.json.
     return hashlib.sha256(canonical_bytes(SPECS[name])).hexdigest()
 
 
@@ -78,6 +80,7 @@ def _step(step):
 
 
 def build_transform(name):
+    # Собирает цепочку torchvision по имени версии из SPECS.
     if name not in SPECS:
         raise ValueError(f"неизвестная версия: {name}")
     return transforms.Compose([_step(step) for step in SPECS[name]["steps"]])

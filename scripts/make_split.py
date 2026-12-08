@@ -24,6 +24,7 @@ IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 
 
 def sha256_file(path):
+    # Хеш байтов файла попадает в манифест: по нему сверяют, что снимки те же.
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
@@ -61,6 +62,7 @@ def main():
         )
         if not files:
             sys.exit(f"нет изображений класса {class_name}")
+        # Перемешивание внутри класса, чтобы доли train/val/test были у каждого класса.
         rng.shuffle(files)
         n_train, n_val, n_test = assign_split(len(files))
         class_counts[class_name] = {
@@ -89,6 +91,7 @@ def main():
             f"{class_name}: total={len(files)} train={n_train} val={n_val} test={n_test}"
         )
 
+    # Порядок записей в JSON фиксирован и от seed сплита уже не зависит.
     records.sort(key=lambda item: item["path"])
     payload = {
         "dataset": "plantvillage-color-8class",

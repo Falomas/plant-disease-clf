@@ -44,6 +44,7 @@ def main():
     ]
     if not allowed:
         sys.exit("ни один опыт не уложился в лимит задержки")
+    # Победитель — максимальный val macro-F1 внутри лимита. Test в выбор не входит.
     chosen = max(allowed, key=lambda item: item["val_macro_f1"])
     comparison = []
     export_runs = []

@@ -4,11 +4,13 @@ import torch
 
 
 def confusion_update(matrix, target, predicted):
+    # Строка — истинный класс, столбец — предсказанный.
     for true_label, pred_label in zip(target.tolist(), predicted.tolist()):
         matrix[true_label, pred_label] += 1
 
 
 def scores_from_confusion(matrix):
+    # macro-F1 — среднее F1 восьми классов, без весов по числу снимков.
     total = int(matrix.sum().item())
     accuracy = float(matrix.diag().sum().item()) / total if total else 0.0
     f1_values = []
@@ -29,4 +31,5 @@ def scores_from_confusion(matrix):
 
 
 def empty_confusion(num_classes):
+    # Квадрат классов, нули. Его наполняет confusion_update.
     return torch.zeros(num_classes, num_classes, dtype=torch.int64)

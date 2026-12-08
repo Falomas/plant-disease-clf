@@ -10,6 +10,7 @@ from plant_disease.training import run_experiment
 
 
 def main():
+    # Цикл обучения живёт в plant_disease.training.run_experiment. Здесь только имя опыта.
     if len(sys.argv) != 2:
         sys.exit(
             "нужно имя опыта: exp1_mobilenet_frozen, "

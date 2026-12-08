@@ -1,10 +1,11 @@
 #!/bin/sh
-# Проверяет уже запущенный сервис: /health и один корректный /predict.
+# Проверяет уже запущенный сервис: страница /, /health, /docs и один /predict.
 set -eu
 
 BASE="${1:-http://127.0.0.1:8000}"
 IMAGE="${2:-tests/fixtures/late_blight.jpg}"
 
+# Ждём, пока процесс поднимет модель.
 i=0
 while [ "$i" -lt 30 ]; do
   if curl -fsS "$BASE/health" > /tmp/plant-health.json 2>/dev/null; then
