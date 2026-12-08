@@ -36,6 +36,7 @@ dist/
 # Локальный мусор редактора и ОС
 .idea/
 .vscode/
+.gradio/
 *.log
 .DS_Store
 Thumbs.db

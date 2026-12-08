@@ -51,15 +51,21 @@ def predict(image_path):
     )
 
 
-def main():
-    demo = gr.Interface(
+def build_demo():
+    # Тот же экран и для отдельного запуска, и внутри API.
+    # Флаги не пишем: в контейнере некуда класть разметку.
+    return gr.Interface(
         fn=predict,
         inputs=gr.Image(type="filepath", label="Изображение листа"),
         outputs=gr.Textbox(label="Результат"),
         title="Классификация заболеваний растений",
         description="Снимок отправляется в POST /predict. В интерфейсе нет своей модели.",
+        flagging_mode="never",
     )
-    demo.launch()
+
+
+def main():
+    build_demo().launch()
 
 
 if __name__ == "__main__":

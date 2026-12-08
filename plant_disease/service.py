@@ -150,4 +150,24 @@ def create_app() -> FastAPI:
             preprocess_version=config.preprocess_version,
         )
 
+    _mount_ui(app)
     return app
+
+
+def _mount_ui(app: FastAPI) -> None:
+    # Страница в том же процессе. Снимок уходит в POST /predict этого API.
+    import os
+
+    os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
+    import gradio as gr
+    from scripts.ui import build_demo
+
+    gr.mount_gradio_app(
+        app,
+        build_demo(),
+        path="/",
+        server_name="0.0.0.0",
+        server_port=8000,
+        # Страница собирается в Python. Node в образ не входит.
+        ssr_mode=False,
+    )

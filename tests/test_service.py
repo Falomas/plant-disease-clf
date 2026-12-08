@@ -56,6 +56,15 @@ def test_health_is_ok(client):
     assert body["model_loaded"] is True
 
 
+def test_root_is_upload_page_and_docs_stay(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "text/html" in page.headers["content-type"]
+    docs = client.get("/docs")
+    assert docs.status_code == 200
+    assert "openapi" in docs.text.lower()
+
+
 def test_predict_fixture_class(client):
     payload = _predict(client, FIXTURE.read_bytes(), "late_blight.jpg", "image/jpeg")
     assert payload["class"] == EXPECTED_CLASS
