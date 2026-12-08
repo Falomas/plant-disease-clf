@@ -48,8 +48,10 @@ docker pull falomas/plant-disease-clf:1.0.0
 docker run --rm -p 8000:8000 falomas/plant-disease-clf:1.0.0
 ```
 
+Та же команда открывает страницу загрузки листа: http://127.0.0.1:8000/. Документация API: http://127.0.0.1:8000/docs.
+
 ## Проверка
 
-- `poetry run pytest` на этом теге: 8 passed, если рядом есть `artifacts/best_model.pt` или `artifacts/best_model.onnx`. Без обоих файлов тесты предсказания пропускаются и сеть не качают.
+- `poetry run pytest` на этом теге: 9 passed, если рядом есть `artifacts/best_model.pt` или `artifacts/best_model.onnx`. Без обоих файлов тесты предсказания пропускаются и сеть не качают.
 - Образ без тома отвечает на `/health` (`model_loaded` true, версия `5fd5ed281bce46088edaef1277d0d4fd`) и на `/predict` по `tests/fixtures/late_blight.jpg` классом `Tomato___Late_blight`.
 - Ошибочный запрос: файл не-изображения на `/predict` получает HTTP 400 и текст `Неверный формат изображения.`

@@ -132,16 +132,16 @@ docker run --rm -p 8000:8000 falomas/plant-disease-clf:1.0.0
 
 Внутри контейнера интерфейс ходит в API этого же процесса: `API_URL=http://127.0.0.1:8000`. Файл модели — ONNX. Своей модели у страницы нет.
 
-Сборка из исходников. Тег содержит версию и короткий SHA, тега `latest` нет. Файл ONNX скачивается при сборке, том с моделью не нужен.
+Сборка из исходников в cmd. Тега `latest` нет. Файл ONNX скачивается при сборке, том с моделью не нужен.
 
 ```powershell
-docker build -t "plant-disease-clf:1.0.0-$(git rev-parse --short HEAD)" .
+docker build -t plant-disease-clf:1.0.0 .
 ```
 
 Запуск:
 
 ```powershell
-docker run --rm -p 8000:8000 plant-disease-clf:1.0.0-$(git rev-parse --short HEAD)
+docker run --rm -p 8000:8000 plant-disease-clf:1.0.0
 ```
 
 Внутри образ задаёт `MODEL_ARTIFACT_PATH=/app/artifacts/best_model.onnx`.
